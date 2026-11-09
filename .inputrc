@@ -1,0 +1,2 @@
+# In ~/.inputrc
+"\C-H": backward-kill-word
