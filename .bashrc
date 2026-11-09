@@ -14,7 +14,7 @@ export PATH
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
 
-# User specific aliases and functions
+# Aliases and functions
 if [ -d ~/.bashrc.d ]; then
     for rc in ~/.bashrc.d/*; do
         if [ -f "$rc" ]; then
@@ -25,6 +25,19 @@ fi
 unset rc
 
 eval "$(zoxide init --cmd cd bash)"
+
+
+# Git aliases
+alias ga='git add'
+alias gaa='git add -A'
+alias gc='git commit -m'
+alias gca='git commit -am'
+
+# Single command to stage all modified/new files and commit
+
+gac() {
+    git add -A && git commit -m "$*"
+}
 
 # pnpm
 export PNPM_HOME="/home/stardust/.local/share/pnpm"
@@ -103,3 +116,6 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+
+
