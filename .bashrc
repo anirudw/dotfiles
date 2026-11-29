@@ -14,7 +14,7 @@ export PATH
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
 
-# Aliases and functions
+# User specific aliases and functions
 if [ -d ~/.bashrc.d ]; then
     for rc in ~/.bashrc.d/*; do
         if [ -f "$rc" ]; then
@@ -25,19 +25,6 @@ fi
 unset rc
 
 eval "$(zoxide init --cmd cd bash)"
-
-
-# Git aliases
-alias ga='git add'
-alias gaa='git add -A'
-alias gc='git commit -m'
-alias gca='git commit -am'
-
-# Single command to stage all modified/new files and commit
-
-gac() {
-    git add -A && git commit -m "$*"
-}
 
 # pnpm
 export PNPM_HOME="/home/stardust/.local/share/pnpm"
@@ -61,7 +48,7 @@ export PATH
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
 
-# User specific aliases and functions
+# Aliases and functions
 if [ -d ~/.bashrc.d ]; then
     for rc in ~/.bashrc.d/*; do
         if [ -f "$rc" ]; then
@@ -70,6 +57,21 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
+
+# change cd to zoxide
+eval "$(zoxide init --cmd cd bash)"
+
+# Git  aliases
+alias ga='git add'
+alias gaa='git add -A'
+alias gc='git commit -m'
+alias gca='git commit -am'
+alias gp='git push'
+
+# Single command to stage all modified/new files and commit
+gac() {
+    git add -A && git commit -m "$*"
+}
 
 # ── Appearance ───────────────────────────────────────────────
 
@@ -96,7 +98,7 @@ __prompt_symbol() {
     if [ "$?" -eq 0 ]; then
         printf '\001\e[38;2;184;187;38m\002$\001\e[0m\002'    # #b8bb26 (green)
     else
-        printf '\001\e[38;2;251;73;52m\002$\001\e[0m\002'    # #fb4934 (red)
+        printf '\001\e[1;38;2;250;189;47m\002$\001\e[0m\002'    # #fb4934 (red)
     fi
 }
 # Two-line prompt:
@@ -116,6 +118,9 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# Aliases
+alias ff='fastfetch'
 
 
 
